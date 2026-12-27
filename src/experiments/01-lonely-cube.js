@@ -29,7 +29,7 @@ export function lonelyCube() {
         renderer.domElement
     );
 
-    window.addEventListener('resize', ()=>{
+    function onResize(){
         camera.aspect = window.innerWidth / window.innerHeight;
 
         camera.updateProjectionMatrix();
@@ -37,7 +37,9 @@ export function lonelyCube() {
             window.innerWidth,
             window.innerHeight
         );
-    });
+    };
+
+    window.addEventListener('resize', onResize);
 
     //controls
     const controls = new OrbitControls(
@@ -85,4 +87,15 @@ export function lonelyCube() {
     }
 
     renderer.setAnimationLoop(animate);
+
+    return() => {
+        renderer.setAnimationLoop(null);
+        window.removeEventListener('resize', onResize);
+        controls.dispose();
+        geometry.dispose();
+        material.dispose();
+        axesHelper.dispose();
+        renderer.dispose();
+        renderer.domElement.remove();
+    };
 }
